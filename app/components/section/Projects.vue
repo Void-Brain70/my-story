@@ -1,7 +1,7 @@
 <template>
   <section id="projects" class="relative text-white overflow-hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 md:py-16">
     <!-- Background orbs -->
-    <div class="absolute top-20 right-10 w-72 h-72 bg-cyan-500/10 rounded-full blur-3xl opacity-40 pointer-events-none"></div>
+    <div class="absolute top-20 right-10 w-72 h-72 bg-cyan-500/`10 rounded-full blur-3xl opacity-40 pointer-events-none"></div>
     <div class="absolute bottom-20 left-10 w-64 h-64 bg-teal-500/10 rounded-full blur-3xl opacity-30 pointer-events-none"></div>
 
     <div class="relative z-10">
