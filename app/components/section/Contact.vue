@@ -144,7 +144,13 @@
               'text-center py-2.5 sm:py-3 px-3 sm:px-4 rounded-lg text-xs sm:text-sm',
               submitStatus === 'success' ? 'bg-green-500/20 text-green-400 border border-green-500/30' : 'bg-red-500/20 text-red-400 border border-red-500/30'
             ]">
-              {{ submitStatus === 'success' ? "Message sent successfully! I'll get back to you soon." : 'Failed to send message. Please try again or email me directly.' }}
+              <template v-if="submitStatus === 'success'">
+                Message sent successfully! I'll get back to you soon.
+              </template>
+              <template v-else>
+                Failed to send message. Please try again or email me directly.
+                <span v-if="errorMessage" class="block mt-1 opacity-80 break-words">{{ errorMessage }}</span>
+              </template>
             </div>
           </form>
         </div>
@@ -167,6 +173,7 @@ const form = reactive({
 
 const isSubmitting = ref(false);
 const submitStatus = ref<'success' | 'error' | null>(null);
+const errorMessage = ref('');
 
 const socialLinks = [
   { label: 'GitHub', href: 'https://github.com/Void-Brain70', icon: 'mdi:github' },
@@ -177,14 +184,18 @@ const socialLinks = [
 const sendEmail = async () => {
   isSubmitting.value = true;
   submitStatus.value = null;
+  errorMessage.value = '';
 
   try {
-    const emailjs = (await import('emailjs-com')).default;
+    const emailjs = (await import('@emailjs/browser')).default;
     emailjs.init(config.public.emailjsPublicKey);
 
     const templateParams = {
       from_name: form.name,
       from_email: form.email,
+      // The template body renders {{email_id}}; send both names so the
+      // visitor's address is never left unresolved in the incoming email.
+      email_id: form.email,
       subject: form.subject,
       message: form.message,
       to_name: 'Anik Chandra',
@@ -206,13 +217,18 @@ const sendEmail = async () => {
       form.message = '';
     } else {
       submitStatus.value = 'error';
+      errorMessage.value = `EmailJS responded with status ${response.status}.`;
     }
-  } catch (error) {
+  } catch (error: any) {
     console.error('Error sending email:', error);
     submitStatus.value = 'error';
+    errorMessage.value = error?.text || error?.message || 'Unknown error.';
   } finally {
     isSubmitting.value = false;
-    setTimeout(() => { submitStatus.value = null; }, 5000);
+    setTimeout(() => {
+      submitStatus.value = null;
+      errorMessage.value = '';
+    }, 5000);
   }
 };
 </script>

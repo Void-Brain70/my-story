@@ -13,9 +13,12 @@ export default defineNuxtConfig({
   runtimeConfig: {
     public: {
       siteUrl,
-      emailjsServiceId: process.env.EMAILJS_SERVICE_ID || 'service_gdt557p',
+      // EmailJS credentials. These must all belong to the SAME EmailJS account:
+      // a service ID from one account is rejected when paired with another
+      // account's public key ("The service ID not found").
+      emailjsServiceId: process.env.EMAILJS_SERVICE_ID || 'service_qr5d0mi',
       emailjsTemplateId: process.env.EMAILJS_TEMPLATE_ID || 'template_bkavvk2',
-      emailjsPublicKey: process.env.EMAILJS_PUBLIC_KEY || 'GjFU8_AGyYtnNHsiL',
+      emailjsPublicKey: process.env.EMAILJS_PUBLIC_KEY || 'FsKzzB1fLLEZTQJ5M',
     },
   },
 
